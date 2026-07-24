@@ -1,0 +1,95 @@
+def reverseVowels(s):
+    vowels = set("aeiouAEIOU")
+    chars = list(s)
+    left = 0
+    right = len(chars) - 1
+
+    while left < right:
+        if chars[left] not in vowels:
+            left += 1
+        elif chars[right] not in vowels:
+            right -= 1
+        else:
+            chars[left], chars[right] = chars[right], chars[left]
+            left += 1
+            right -= 1
+    return "".join(chars)
+
+if __name__ == "__main__":
+    try:
+        s = input().strip()
+        if s.startswith('"') and s.endswith('"') and len(s) >= 2:
+            s = s[1:-1]
+        print(reverseVowels(s))
+    except EOFError:
+        pass
+_______________________________________________________
+import sys
+
+sys.setrecursionlimit(20000)
+def numIslands(grid):
+    if not grid:
+        return 0
+    rows = len(grid)
+    cols = len(grid[0])
+    island_count = 0
+    def dfs(r, c):
+        if r < 0 or r >= rows or c < 0 or c >= cols or grid[r][c] == '0':
+            return
+        grid[r][c] = '0'
+        dfs(r - 1, c)
+        dfs(r + 1, c)
+        dfs(r, c - 1)
+        dfs(r, c + 1)
+    for r in range(rows):
+        for c in range(cols):
+            if grid[r][c] == '1':
+                island_count += 1
+                dfs(r, c)
+    return island_count
+if __name__ == "__main__":
+    try:
+        m_input = input().strip()
+        if not m_input:
+            sys.exit(0)
+        m = int(m_input)
+        grid = []
+        for _ in range(m):
+            row_string = input().strip()
+            if row_string:
+                grid.append(list(row_string))
+        print(numIslands(grid))
+    except EOFError:
+        pass
+_______________________________________________________
+def isNumber(s):
+    seen_digit = False
+    seen_dot = False
+    seen_exponent = False
+    for i, char in enumerate(s):
+        if char.isdigit():
+            seen_digit = True
+        elif char in ['+', '-']:
+            if i > 0 and s[i - 1] not in ['e', 'E']:
+                return False
+        elif char == '.':
+            if seen_dot or seen_exponent:
+                return False
+            seen_dot = True
+        elif char in ['e', 'E']:
+            if seen_exponent or not seen_digit:
+                return False
+            seen_exponent = True
+            seen_digit = False
+        else:
+            return False
+    return seen_digit
+if __name__ == "__main__":
+    try:
+        s = input().strip()
+        if s.startswith('"') and s.endswith('"'):
+            s = s[1:-1]
+        result = isNumber(s)
+        print(str(result).lower())
+    except EOFError:
+        pass
